@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jason Tianwin | IT Business Analyst & Project Manager</title>
+    <title>Jason Tianwin | IT Business Analyst & Data Analyst</title>
     <meta name="description" content="Portfolio of Jason Tianwin - Business Analyst, IT Business Analyst, and Project Management professional.">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -168,34 +168,6 @@
         .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
         .filter-btn.active { background: var(--text-primary); color: var(--bg-base); border-color: var(--text-primary); }
         
-        .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; }
-        .skill-card { 
-            background: var(--bg-base); border: 1px solid var(--border); border-radius: var(--radius-lg); 
-            padding: 2rem; transition: var(--transition); box-shadow: var(--shadow-sm);
-            opacity: 1; transform: translateY(0);
-        }
-        .skill-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--accent-light); }
-        .skill-card h4 { color: var(--accent); margin-bottom: 1.25rem; font-size: 1.25rem; }
-        .skill-card ul li { padding: 0.4rem 0; color: var(--text-secondary); border-bottom: 1px solid var(--bg-surface); }
-        .skill-card ul li:last-child { border-bottom: none; }
-        .skill-card ul li::before { content: '→'; color: var(--accent); margin-right: 8px; font-size: 0.8em; opacity: 0.5; }
-
-        /* Tools Panel (separate from Skills filter/grid) */
-        .tools-panel {
-            margin-top: 4rem; background: var(--bg-base); border: 1px solid var(--border);
-            border-radius: var(--radius-lg); padding: 2.5rem; box-shadow: var(--shadow-sm);
-        }
-        .tools-panel-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.75rem; }
-        .tools-panel-head h3 { font-size: 1.3rem; }
-        .tools-count { font-size: 0.85rem; color: var(--text-secondary); }
-        .tools-list { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-        .tool-chip {
-            display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.9rem; font-weight: 500;
-            padding: 0.65rem 1.1rem; border-radius: var(--radius-md); border: 1px solid var(--border);
-            background: var(--bg-surface); transition: var(--transition);
-        }
-        .tool-chip:hover { border-color: var(--accent); background: var(--accent-light); color: var(--accent); }
-        .tool-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
 
         /* Projects Section */
         #projects { background: var(--bg-surface); }
@@ -299,10 +271,45 @@
         .fade-out { opacity: 0; transform: scale(0.95); pointer-events: none; position: absolute; }
         .fade-in { opacity: 1; transform: scale(1); transition: all 0.4s ease; }
 
+        /* About: compact skills and tools */
+        .skills-mini { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--border); text-align: left; }
+        .skills-mini h3 { font-size: 1.1rem; margin-bottom: 1rem; text-align: center; }
+        .sm-row { display: grid; grid-template-columns: 150px 1fr; gap: 0.75rem; align-items: start; padding: 0.55rem 0; }
+        .sm-label { font-size: 0.85rem; font-weight: 600; padding-top: 0.25rem; }
+        .chip-list { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .chip { font-size: 0.8rem; padding: 0.25rem 0.7rem; border-radius: 30px; background: var(--bg-surface); border: 1px solid var(--border); color: var(--text-secondary); transition: var(--transition); }
+        .chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+
+        /* Projects: compact cards (3 across on desktop, 2 on tablet, 1 on mobile) */
+        .projects-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.75rem; }
+        .project-img-container { height: 190px; }
+        .project-info { padding: 1.5rem; }
+        .project-category { margin-bottom: 0.5rem; }
+        .project-title { font-size: 1.2rem; margin-bottom: 0.6rem; }
+        .project-desc { font-size: 0.92rem; margin-bottom: 1.25rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+        /* Projects: more-projects list */
+        .more-projects { margin-top: 4rem; padding: 3rem 2rem; }
+        .more-list { max-width: 760px; margin: 0 auto 2rem; text-align: left; }
+        .more-list li:first-child a { border-top: 1px solid var(--border); }
+        .more-list a { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1rem 0.75rem; border-bottom: 1px solid var(--border); transition: var(--transition); }
+        .more-list a:hover { background: var(--accent-light); }
+        .ml-text { display: flex; flex-direction: column; gap: 0.15rem; }
+        .ml-title { font-weight: 600; }
+        .ml-desc { font-size: 0.9rem; color: var(--text-secondary); }
+        .ml-go { color: var(--accent); font-weight: 600; font-size: 0.9rem; white-space: nowrap; }
+
+        /* Contact: compact, one row */
+        #contact { padding: 4.5rem 0; }
+        #contact .section-header { margin-bottom: 2rem; }
+        #contact .section-title { font-size: 2rem; }
+        #contact .contact-wrapper { max-width: 900px; }
+        #contact .contact-links { flex-direction: row; flex-wrap: wrap; justify-content: center; margin-top: 0; }
+        #contact .contact-item { flex: 1 1 220px; padding: 1rem; }
+        @media (max-width: 768px) { .sm-row { grid-template-columns: 1fr; gap: 0.35rem; } #contact { padding: 3.5rem 0; } }
+
         /* Responsive */
         @media (max-width: 900px) {
-            .projects-grid { grid-template-columns: 1fr; }
-            .skill-card { padding: 1.5rem; }
             .hero-content { flex-direction: column; text-align: center; }
             .hero-text { max-width: 100%; }
             .hero-summary { margin-left: auto; margin-right: auto; }
@@ -345,7 +352,6 @@
                 <div class="nav-indicator"></div>
                 <a href="#home" class="active">Home</a>
                 <a href="#about">About</a>
-                <a href="#skills">Skills & Tools</a>
                 <a href="#projects">Projects</a>
                 <a href="#contact">Contact</a>
             </div>
@@ -390,28 +396,28 @@
         /** * DATA ARCHITECTURE */
         const profile = {
             fullName: "Jason Tianwin",
-            headline: "Business Analyst | IT Business Analyst | Project Management | Data Analytics",
-            summary: "Hi, how can i help and what can i learn?",
+            headline: "IT Business Analyst | Data Analytics",
+            summary: "I turn business problems into clear requirements and simple digital solutions.",
             photo: "assets/profile-porto.JPG", // Put a URL to your photo here (e.g. "https://yourdomain.com/photo.jpg"). Leave empty to show initials.
             cvLink: "https://drive.google.com/drive/folders/1Q-omUH7OH84qjkKa2QfExOhLA-b3a-j8?usp=drive_link",
-            linktreeLink: "https://linktr.ee/jasontianwin"
+            certificatesLink: "https://drive.google.com/drive/folders/1bIJPqtY2mGedyyjio8j2bV1CILwUD4qj?usp=sharing", // your certificates folder on Google Drive
+            projectsFolderLink: "https://drive.google.com/drive/folders/1jDnBRkFoU8K6yWfS3xrrNi_d3IjnZUrf?usp=drive_link" // parent folder that holds all project presentations
         };
 
         const about = {
-            summaryText: "I love work in the field of IT, Data or Business Process and combination of those fields that are synergy. I'm a generalist currently and i want to sharpen 1-3 relevant skills to become a professional. Let's Collaborate!",
-            interests: ["Business Analysis", "IT Business Analysis", "Project Management", "Data Analytics", "Digital Transformation", "Process Optimization", "Requirements Engineering"]
+            summaryText: "I'm an aspiring business analyst with a mix of interests in IT, data and business processes. For now I'm a generalist, and I'm sharpening one to three skills to become a specialist. Each project below starts with a business problem and ends with a working solution. Let's collaborate!",
+            interests: ["Business Analysis", "Project Management", "Data Analytics", "Digital Transformation", "Process Optimization", "Requirements Engineering"]
         };
 
         const skills = {
             "Business Analysis": ["Requirement Gathering", "Stakeholder Management", "Process Mapping", "User Stories", "Gap Analysis"],
             "Project Management": ["Agile", "Scrum", "Sprint Planning", "Risk Management"],
-            "Data Analytics": ["Excel", "Power BI", "Tableau", "SQL"],
+            "Data Analytics": ["Excel", "Power BI", "Jira", "SQL"],
             "Technical": ["HTML", "CSS", "JavaScript", "Git"]
         };
 
-        // Tools live separately from the skills categories/filters above —
-        // rendered as their own panel beneath the Skills grid.
-        const tools = ["Jira", "Confluence", "Figma", "Notion", "Power BI", "Tableau"];
+        // Tools are shown inside the About section.
+        const tools = ["Power BI", "Visual Paradigm", "Figma", "Excel", "Visual Studio Code", "Jira"];
 
         const projects = [
             {
@@ -427,7 +433,7 @@
                 deliverables: ["Business Requirements Document (BRD)", "Process Workflows", "User Stories"],
                 links: [
 						{ label: "View Documentation", url: "https://docs.google.com/document/d/1KMYigiPicagyT4n_TpwmR7XI3O_dzXCnVKrTGfw0Nlg/edit?usp=sharing" },
-						{ label: "Domain Hosting", url: "https://veendeta.github.io/sela/" }
+						{ label: "Live Website", url: "https://veendeta.github.io/sela/" }
 						],
                 results: "Established a digital customer touchpoint that extends engagement beyond the physical product and provides customers with a more informative and interactive brand experience.",
                 lessons: "Effective customer experiences extend beyond transactions. Integrating physical products with digital experiences can create stronger brand engagement and improve information accessibility.",
@@ -451,7 +457,7 @@
                 deliverables: ["Business Requirements Document (BRD)", "Current State (As-Is) Process Flow", "Future State (To-Be) Process Flow", "User Journey Map", "Wireframes", "User Acceptance Testing Documentation"],
                 links: [
 						{ label: "View Documentation", url: "https://docs.google.com/document/d/15i3321uY2scqidU65TESvMsn4eDQuD9v/edit?usp=sharing&ouid=101482141155238620782&rtpof=true&sd=true" },
-						{ label: "Domain Hosting", url: "https://veendeta.github.io/sicuci/" }
+						{ label: "Live Website", url: "https://veendeta.github.io/sicuci/" }
 						],
                 results: "Successfully reduced the number of steps required for customers to contact outlet representatives while providing a more accessible and professional digital experience.",
                 lessons: "Small customer journey friction points can significantly impact user experience. Simple and targeted digital solutions often create meaningful business value without requiring complex technology.",
@@ -475,7 +481,7 @@
                 deliverables: ["Project Charter", "BRD (Business Requirements Document)", "SRS (Software Requirement Specification)", "Current State & Future State Process Flow", "Testing Documentation"],
                 links: [
 						{ label: "View Documentation", url: "https://docs.google.com/document/d/1IY_Wxy2zSldC9NdZLzFXEFWQxsVT0VD1/edit?usp=sharing&ouid=101482141155238620782&rtpof=true&sd=true" },
-						{ label: "Domain Hosting", url: "https://veendeta.github.io/Jason-Portofolio/" }
+						{ label: "Live Website", url: "https://veendeta.github.io/Jason-Portofolio/" }
 						],
                 results: "Established a centralized professional platform that improves recruiter access to project information, professional achievements, and supporting resources through a structured and visually engaging experience.",
                 lessons: "A successful portfolio website requires balancing business objectives, user experience, visual storytelling, and technical implementation. Clear requirements and stakeholder-focused design significantly improve solution quality.",
@@ -488,11 +494,19 @@
             }
         ];
 
+        // Other projects, each a presentation on Google Drive. A title and one line is enough.
+        // Delete every row to show only the "Open All in Google Drive" button.
+        const moreProjects = [
+            { title: "Cufi Prototype", desc: "Minimalist monochrome app prototype for configuring and ordering made to order furniture.", url: "https://drive.google.com/file/d/1h2mVSe4jwZYJKaDQJhZhPnsYA2UIB2aW/view?usp=sharing" },
+            { title: "Cinemofie Database", desc: "Relational database design and SQL Server implementation project modeling end to end cinema operations, covering ticketing as well as food and beverage sales, documented with Visual Paradigm and Draw.io.", url: "https://drive.google.com/file/d/1OMcEPDCqGJg_lUX6hAVRUDEZKeOYXn60/view?usp=sharing" },
+            { title: "AP Prototype", desc: "Responsive web based HR platform designed to help companies manage employee data", url: "https://drive.google.com/file/d/1aRR-u5G6NLNbW_dPnIyc0L6bqaCai09l/view?usp=sharing" },
+            { title: "AR Supply Prototype", desc: "B2B procurement platform prototype designed to help startups and small businesses discover, verify and connect with reliable suppliers based on their needs, budget and location.", url: "https://drive.google.com/file/d/1UoduVzcwhScAQ98WLxR0lXx43wuL6Bzq/view?usp=sharing" }
+        ];
+
         const socialLinks = {
             email: "jasonjafian@gmail.com",
             linkedin: "https://www.linkedin.com/in/jason-tianwin/",
-            github: "https://github.com/veendeta",
-            linktree: profile.linktreeLink
+            github: "https://github.com/veendeta"
         };
 
         /** * RENDERING ENGINE */
@@ -518,6 +532,7 @@
                             <div class="hero-cta">
                                 <a href="${profile.cvLink}" target="_blank" class="btn btn-primary">Download CV</a>
                                 <a href="#projects" class="btn btn-secondary">View Projects</a>
+                                <a href="${profile.certificatesLink}" target="_blank" rel="noopener" class="btn btn-secondary">View Certificates</a>
                             </div>
                         </div>
                     </div>
@@ -527,69 +542,28 @@
 
         function renderAbout() {
             const interestsHTML = about.interests.map(i => `<span class="tag">${i}</span>`).join('');
+            const groups = { ...skills, "Tools": tools };
+            const rows = Object.entries(groups).map(([cat, items]) => `
+                                    <div class="sm-row">
+                                        <span class="sm-label">${cat}</span>
+                                        <div class="chip-list">${items.map(s => `<span class="chip">${s}</span>`).join('')}</div>
+                                    </div>`).join('');
             return `
                 <section id="about">
                     <div class="container reveal">
                         <div class="section-header">
-                            <h2 class="section-title">Professional Profile</h2>
-                            <p class="section-subtitle">Bridging the gap between strategy and execution.</p>
+                            <h2 class="section-title">About Me</h2>
+                            <p class="section-subtitle">Who I am and what I work with.</p>
                         </div>
                         <div class="about-grid">
                             <div class="about-card">
                                 <p>${about.summaryText}</p>
                                 <h3 style="margin-bottom: 1.5rem; font-size: 1.25rem;">Core Focus Areas</h3>
                                 <div class="tag-list">${interestsHTML}</div>
+                                <div class="skills-mini">
+                                    <h3>Skills & Tools</h3>${rows}
+                                </div>
                             </div>
-                        </div>
-                    </div>
-                </section>
-            `;
-        }
-
-        function renderSkills() {
-            const categories = Object.keys(skills);
-            // Create safe ID strings for filtering (e.g., "Business Analysis" -> "business-analysis")
-            const safeId = (str) => str.toLowerCase().replace(/[^a-z0-9]/g, '-');
-            
-            const filtersHTML = categories.map(cat => 
-                `<button class="filter-btn" data-filter="${safeId(cat)}">${cat}</button>`
-            ).join('');
-            
-            let gridHTML = '';
-            categories.forEach((cat, index) => {
-                const list = skills[cat].map(s => `<li>${s}</li>`).join('');
-                const staggerClass = `stagger-${(index % 3) + 1}`;
-                gridHTML += `
-                    <div class="skill-card reveal ${staggerClass} skill-item" data-category="${safeId(cat)}">
-                        <h4>${cat}</h4>
-                        <ul>${list}</ul>
-                    </div>
-                `;
-            });
-
-            const toolsChipsHTML = tools.map(t => `<span class="tool-chip"><span class="tool-dot"></span>${t}</span>`).join('');
-
-            return `
-                <section id="skills" style="background: var(--bg-surface);">
-                    <div class="container">
-                        <div class="section-header reveal">
-                            <h2 class="section-title">Skills & Tools</h2>
-                            <p class="section-subtitle">Technical proficiencies and methodological frameworks.</p>
-                        </div>
-                        <div class="skills-filter reveal stagger-1">
-                            <button class="filter-btn active" data-filter="all">All</button>
-                            ${filtersHTML}
-                        </div>
-                        <div class="skills-grid" id="skills-grid-container">
-                            ${gridHTML}
-                        </div>
-
-                        <div class="tools-panel reveal">
-                            <div class="tools-panel-head">
-                                <h3>Tools</h3>
-                                <span class="tools-count">${tools.length} platforms</span>
-                            </div>
-                            <div class="tools-list">${toolsChipsHTML}</div>
                         </div>
                     </div>
                 </section>
@@ -597,7 +571,7 @@
         }
 
         function renderProjects() {
-            const filters = ["All", "Business Analysis", "IT Projects", "Data Analytics", "More Projects"];
+            const filters = ['All', ...new Set(projects.map(p => p.category))];
             const safeId = (str) => str.toLowerCase().replace(/[^a-z0-9]/g, '-');
             
             const filtersHTML = filters.map(f => 
@@ -628,7 +602,7 @@
                     <div class="container">
                         <div class="section-header reveal">
                             <h2 class="section-title">Case Studies</h2>
-                            <p class="section-subtitle">A selection of recent projects highlighting problem-solving and execution.</p>
+                            <p class="section-subtitle">Each case study covers the problem, my approach and the result. Open a card for the details.</p>
                         </div>
                         <div class="skills-filter reveal stagger-1">
                             ${filtersHTML}
@@ -638,9 +612,14 @@
                         </div>
                         
                         <div class="more-projects reveal">
-                            <h3 style="font-size: 1.75rem; margin-bottom: 1rem;">Looking for more?</h3>
-                            <p style="color: var(--text-secondary); margin-bottom: 2rem; font-size: 1.1rem;">Explore additional documentation and references via Linktree.</p>
-                            <a href="${profile.linktreeLink}" target="_blank" class="btn btn-primary">Access Linktree</a>
+                            <h3 style="font-size: 1.75rem; margin-bottom: 0.75rem;">More Projects</h3>
+                            <p style="color: var(--text-secondary); margin-bottom: 2rem; font-size: 1.05rem;">Other projects are summarised as short presentations on Google Drive.</p>
+                            ${moreProjects.length ? `<ul class="more-list">${moreProjects.map(m => `
+                                <li><a href="${m.url}" target="_blank" rel="noopener">
+                                    <span class="ml-text"><span class="ml-title">${m.title}</span><span class="ml-desc">${m.desc}</span></span>
+                                    <span class="ml-go">Open</span>
+                                </a></li>`).join('')}</ul>` : ''}
+                            <a href="${profile.projectsFolderLink}" target="_blank" rel="noopener" class="btn btn-primary">Open All in Google Drive</a>
                         </div>
                     </div>
                 </section>
@@ -651,21 +630,19 @@
             const svgMail = `<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>`;
             const svgLinkedIn = `<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>`;
             const svgGitHub = `<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>`;
-            const svgLinktree = `<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M5 10l7-7 7 7M5 16l7-7 7 7"/></svg>`;
 
             return `
                 <section id="contact">
                     <div class="container reveal">
                         <div class="section-header">
                             <h2 class="section-title">Get In Touch</h2>
-                            <p class="section-subtitle">Interested in collaborating or discussing an opportunity? Connect with me via the channels below.</p>
+                            <p class="section-subtitle">Have a question or an opportunity? Reach me through any of these.</p>
                         </div>
                         <div class="contact-wrapper">
                             <div class="contact-links">
                                 <a href="mailto:${socialLinks.email}" class="contact-item">${svgMail} ${socialLinks.email}</a>
                                 <a href="${socialLinks.linkedin}" target="_blank" class="contact-item">${svgLinkedIn} LinkedIn Profile</a>
                                 <a href="${socialLinks.github}" target="_blank" class="contact-item">${svgGitHub} GitHub Repositories</a>
-                                <a href="${socialLinks.linktree}" target="_blank" class="contact-item">${svgLinktree} Linktree Access</a>
                             </div>
                         </div>
                     </div>
@@ -687,7 +664,7 @@
         }
 
         // Initialize Application
-        appRoot.innerHTML = renderHero() + renderAbout() + renderSkills() + renderProjects() + renderContact();
+        appRoot.innerHTML = renderHero() + renderAbout() + renderProjects() + renderContact();
         document.getElementById('footer-container').innerHTML = renderFooter();
 
         /** * INTERACTION LOGIC */
@@ -723,7 +700,7 @@
             let current = '';
             sections.forEach(section => {
                 const sectionTop = section.offsetTop;
-                if (scrollY >= (sectionTop - 200)) {
+                if (scrollY >= (sectionTop - 200) || (section.id === 'contact' && innerHeight + scrollY >= document.documentElement.scrollHeight - 4)) {
                     current = section.getAttribute('id');
                 }
             });
@@ -786,7 +763,7 @@
                     items.forEach(item => {
                         const itemCategory = item.getAttribute(dataAttrItem);
                         if (filterValue === 'all' || itemCategory === filterValue) {
-                            item.style.display = 'block';
+                            item.style.display = 'flex';
                             setTimeout(() => { item.style.opacity = '1'; item.style.transform = 'scale(1)'; }, 50);
                         } else {
                             item.style.opacity = '0';
@@ -799,7 +776,6 @@
         }
 
         // Initialize exact selectors for filtering
-        setupFiltering('.skills-filter .filter-btn[data-filter]', '.skill-item', 'data-filter', 'data-category');
         setupFiltering('.skills-filter .filter-btn[data-pfilter]', '.project-item', 'data-pfilter', 'data-pcategory');
 
         // 4. Modal & Slider Logic
